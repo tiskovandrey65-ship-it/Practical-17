@@ -1,0 +1,33 @@
+def is_palindrome(num):
+    return str(num) == str(num)[::-1]
+
+def is_valid_password(password):
+    parts = password.split(':')
+    if len(parts) != 3:
+        return False
+
+    a, b, c = parts
+
+    if not (a.isdigit() and b.isdigit() and c.isdigit()):
+        return False
+
+    a = int(a)
+    b = int(b)
+    c = int(c)
+
+    if not is_palindrome(a):
+        return False
+
+    if b <= 1:
+        return False
+
+    for i in range(2,b):
+        if b % i == 0:
+            return False
+
+    return c % 2 == 0
+
+print(is_valid_password("1221:101:22"))
+print(is_valid_password("565:30:50"))
+print(is_valid_password("112:7:9"))
+print(is_valid_password("1221:101:22:22"))
